@@ -1,0 +1,24 @@
+{
+  "name": "gestor-tareas-pwa",
+  "version": "1.0.0",
+  "description": "Aplicación web de Gestión de Tareas con API REST en Node.js/Express, Front-End con Fetch y soporte PWA sin conexión.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "rest-api",
+    "fetch",
+    "pwa",
+    "tareas"
+  ],
+  "author": "Anthony David Tubay Reyes",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
