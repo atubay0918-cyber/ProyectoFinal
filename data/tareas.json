@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "titulo": "Diseñar arquitectura de la API REST",
+    "descripcion": "Definir los endpoints GET, POST, PUT y DELETE para el recurso /api/tareas con códigos de estado HTTP.",
+    "prioridad": "alta",
+    "estado": "completada",
+    "fechaLimite": "2026-12-22",
+    "creadaEn": "2026-12-18T14:30:00.000Z"
+  },
+  {
+    "id": 2,
+    "titulo": "Implementar validaciones en el servidor Express",
+    "descripcion": "Validar campos obligatorios, formatos de fecha y valores permitidos devolviendo 400 o 404 según corresponda.",
+    "prioridad": "alta",
+    "estado": "en_progreso",
+    "fechaLimite": "2026-12-24",
+    "creadaEn": "2026-12-19T10:15:00.000Z"
+  },
+  {
+    "id": 3,
+    "titulo": "Configurar Service Worker y Manifiesto PWA",
+    "descripcion": "Habilitar la instalación de la aplicación web y el acceso en caché a la interfaz cuando no haya conexión.",
+    "prioridad": "media",
+    "estado": "pendiente",
+    "fechaLimite": "2026-12-26",
+    "creadaEn": "2026-12-20T09:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "titulo": "Ejecutar pruebas con Thunder Client",
+    "descripcion": "Verificar respuestas exitosas (200, 201) y casos de error (400, 404) antes de la exposición.",
+    "prioridad": "baja",
+    "estado": "pendiente",
+    "fechaLimite": "2026-12-28",
+    "creadaEn": "2026-12-20T16:45:00.000Z"
+  }
+]
