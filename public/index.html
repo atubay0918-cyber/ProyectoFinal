@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicación web progresiva (PWA) para la gestión de tareas académicas y personales conectada a una API REST en Node.js y Express.">
+  <meta name="theme-color" content="#1e40af">
+  <title>Gestor de Tareas — Proyecto Final DBP</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">✓</span>
+        <div>
+          <h1>Gestor de Tareas</h1>
+          <p class="subtitle">Organización académica y personal con API REST &amp; PWA</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="connection-badge" class="badge badge-online" aria-live="polite">En línea</span>
+        <button id="btn-install" type="button" class="btn btn-secondary" hidden>Instalar App</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Alerta global de errores o estado -->
+    <div id="alert-box" class="alert" role="alert" aria-live="assertive" hidden>
+      <span id="alert-message"></span>
+      <button id="alert-close" type="button" class="alert-close" aria-label="Cerrar notificación">&times;</button>
+    </div>
+
+    <!-- Resumen de contadores -->
+    <section class="stats-grid" aria-label="Resumen de tareas">
+      <article class="stat-card">
+        <span class="stat-label">Total</span>
+        <strong id="stat-total" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Pendientes</span>
+        <strong id="stat-pendientes" class="stat-value text-warning">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">En progreso</span>
+        <strong id="stat-progreso" class="stat-value text-info">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Completadas</span>
+        <strong id="stat-completadas" class="stat-value text-success">0</strong>
+      </article>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- Formulario de registro / edición -->
+      <section class="card form-section" aria-labelledby="form-heading">
+        <h2 id="form-heading">Nueva tarea</h2>
+        <form id="task-form" novalidate>
+          <input type="hidden" id="task-id" name="id" value="">
+
+          <div class="form-group">
+            <label for="task-title">Título <span class="required">*</span></label>
+            <input type="text" id="task-title" name="titulo" maxlength="120" required placeholder="Ej. Entregar informe final">
+          </div>
+
+          <div class="form-group">
+            <label for="task-description">Descripción</label>
+            <textarea id="task-description" name="descripcion" rows="3" maxlength="500" placeholder="Detalles o pasos para completar la tarea..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-priority">Prioridad</label>
+              <select id="task-priority" name="prioridad">
+                <option value="alta">Alta</option>
+                <option value="media" selected>Media</option>
+                <option value="baja">Baja</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="task-status">Estado</label>
+              <select id="task-status" name="estado">
+                <option value="pendiente" selected>Pendiente</option>
+                <option value="en_progreso">En progreso</option>
+                <option value="completada">Completada</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="task-date">Fecha límite</label>
+            <input type="date" id="task-date" name="fechaLimite">
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-submit" class="btn btn-primary">Guardar tarea</button>
+            <button type="button" id="btn-cancel-edit" class="btn btn-outline" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Listado y filtros -->
+      <section class="card list-section" aria-labelledby="list-heading">
+        <div class="list-header">
+          <h2 id="list-heading">Lista de tareas</h2>
+          <div class="filters">
+            <label for="filter-search" class="sr-only">Buscar tareas</label>
+            <input type="search" id="filter-search" placeholder="Buscar por título...">
+
+            <label for="filter-status" class="sr-only">Filtrar por estado</label>
+            <select id="filter-status">
+              <option value="">Todos los estados</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="en_progreso">En progreso</option>
+              <option value="completada">Completada</option>
+            </select>
+
+            <label for="filter-priority" class="sr-only">Filtrar por prioridad</label>
+            <select id="filter-priority">
+              <option value="">Todas las prioridades</option>
+              <option value="alta">Alta</option>
+              <option value="media">Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="tasks-container" class="tasks-list" aria-live="polite">
+          <p class="empty-state">Cargando tareas...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Desarrollo Basado en Plataformas &mdash; Anthony David Tubay Reyes &copy; 2026</p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
